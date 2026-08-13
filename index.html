@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Birthday Card Writer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#30263b;background:linear-gradient(135deg,#fff6fb,#f4f1ff,#eefaff);min-height:100vh}
+.wrap{max-width:1100px;margin:auto;padding:30px 20px 50px}header{text-align:center;margin-bottom:25px}
+.badge{display:inline-block;background:#fff;border:1px solid #eadff0;border-radius:30px;padding:8px 15px;font-weight:700;color:#6d51a0}
+h1{font-size:clamp(38px,6vw,60px);margin:12px 0 5px;color:#7654d8}header p{color:#746a7d}
+.grid{display:grid;grid-template-columns:1fr 1.05fr;gap:22px}.panel{background:#fffdfd;border:1px solid #eadff0;border-radius:25px;padding:25px;box-shadow:0 15px 40px #60466b16}
+h2{margin:0 0 5px}.sub{color:#817689;font-size:14px;margin-bottom:18px}label,.section-heading{display:block;font-weight:700;font-size:14px;margin:15px 0 7px}
+.section-heading span{font-weight:500;color:#9a8fa1}input,select{width:100%;padding:13px;border:2px solid #eee5f1;border-radius:14px;font:inherit;outline:none;background:#fff}input:focus,select:focus{border-color:#9a7be3}
+input[type=file]{padding:10px}
+.tiny{font-size:12px;color:#897e90;margin-top:7px}.buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+button{border:0;border-radius:14px;padding:12px 15px;font-weight:700;cursor:pointer;background:#f1ebf6;color:#4b3b57}button:hover{transform:translateY(-1px)}
+.primary{background:linear-gradient(135deg,#7654d8,#9a68e7);color:#fff}.status{text-align:center;min-height:18px;color:#6b51a0;font-size:13px;margin-top:10px}
+.card-shell{padding:13px;border-radius:28px;background:linear-gradient(135deg,#ffcddd,#c9efff,#ffefaa)}
+.card{position:relative;overflow:hidden;min-height:430px;border-radius:20px;background:#fffdfb;padding:40px 30px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.card h3{font-size:34px;color:#6946b3;margin:0 0 16px}.message{white-space:pre-wrap;line-height:1.7;font-size:17px}.from{margin-top:20px;color:#7654d8;font-weight:700}
+.photo{width:120px;height:120px;margin:0 auto 17px;border-radius:50%;padding:4px;background:linear-gradient(135deg,#7654d8,#ff6f9f,#ffd45c);display:none}.photo img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:4px solid white}
+.confetti{position:absolute;inset:0;pointer-events:none;font-size:22px}.confetti i{position:absolute;font-style:normal}.a{top:15px;left:22px}.b{top:24px;right:28px}.c{bottom:20px;left:27px}.d{bottom:18px;right:25px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}@media print{body{background:#fff}.grid>.panel:first-child,header,.actions,.status,.features{display:none}.wrap{padding:0}.grid{display:block}.panel{border:0;box-shadow:none}.card-shell{padding:0;background:#fff}.card{min-height:100vh}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="badge">🎈 Easy • Personal • Ready to share</div><h1>Birthday Card Writer 🎂</h1><p>Create a polished birthday card for anyone in just a few clicks.</p></header>
+<div class="grid">
+<section class="panel">
+<h2>Create your card</h2><div class="sub">Add the details you want. Optional fields can be left blank.</div>
+
+<label for="name">Person's name</label>
+<input id="name" placeholder="e.g. Max">
+
+<label for="age">Age they are turning <span>(optional)</span></label>
+<input id="age" type="number" min="1" max="120" placeholder="e.g. 12">
+
+<label for="relationship">Who are they?</label>
+<select id="relationship">
+<option>Friend</option><option>Best friend</option><option>Family member</option><option>Parent</option><option>Sibling</option><option>Classmate</option><option>Teacher</option><option>Colleague</option><option>Someone special</option><option>Other</option>
+</select>
+
+<label for="tone">Style</label>
+<select id="tone"><option value="warm">Warm & heartfelt</option><option value="funny">Funny & playful</option><option value="short">Short & simple</option><option value="sweet">Sweet & cheerful</option></select>
+
+<label for="idea">Something you want to mention</label>
+<input id="idea" placeholder="e.g. the memories we've shared">
+
+<label for="from">Your name</label>
+<input id="from" placeholder="e.g. Alex">
+
+<div class="section-heading">Add a photo <span>(optional)</span></div>
+<input id="photoInput" type="file" accept="image/png,image/jpeg,image/webp">
+<div class="tiny">Choose a favourite photo to personalise the card.</div>
+
+<div class="buttons">
+<button class="primary" onclick="generate()">✨ Generate card</button>
+<button onclick="randomIdea()">🎲 Surprise me</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>Card preview</h2><div class="sub">Check your card before saving, sharing, or printing.</div>
+<div class="card-shell"><div class="card" id="card">
+<div class="confetti"><i class="a">✦</i><i class="b">🎈</i><i class="c">✿</i><i class="d">★</i></div>
+<div class="photo" id="photoBox"><img id="photoPreview" alt="Birthday photo"></div>
+<h3 id="title">Happy Birthday! 🎉</h3>
+<div class="message" id="message">Your birthday message will appear here.</div>
+<div class="from" id="signature"></div>
+</div></div>
+<div class="buttons actions">
+<button class="primary" onclick="saveCard()">💾 Save card</button>
+<button onclick="shareCard()">📤 Share card</button>
+<button onclick="copyCard()">📋 Copy</button>
+<button onclick="window.print()">🖨️ Print</button>
+</div>
+<div class="status" id="status"></div>
+<div class="tiny features" style="text-align:center">Saved cards can be opened later in a browser.</div>
+</section>
+</div>
+</div>
+<script>
+const ideas=["the memories we've shared","how much I appreciate you","all the laughs we've had","what an amazing person you are","how lucky I am to know you"];
+let photoData="";
+function suffix(n){return n%100>=11&&n%100<=13?"th":n%10===1?"st":n%10===2?"nd":n%10===3?"rd":"th"}
+function generate(){
+ const name=document.getElementById("name").value.trim()||"there",age=document.getElementById("age").value.trim(),tone=document.getElementById("tone").value,idea=document.getElementById("idea").value.trim(),from=document.getElementById("from").value.trim();
+ const ageText=age?` Wishing you a fantastic ${age}${suffix(Number(age))} birthday!`:"";
+ const extra=idea?` I especially love ${idea}.`:"";let m="";
+ if(tone==="warm")m=`Happy Birthday, ${name}!\\n\\nI hope your day is filled with happiness, laughter, and wonderful memories.${ageText} You deserve an amazing year ahead, and I hope it brings you plenty of reasons to smile.${extra}\\n\\nHave a truly fantastic birthday! 🎂✨`;
+ if(tone==="funny")m=`Happy Birthday, ${name}! 🎉\\n\\nCongratulations on another year older! 😂 I hope your day is packed with good food, great laughs, and absolutely no unnecessary responsibilities.${extra}\\n\\nHave the best birthday!`;
+ if(tone==="short")m=`Happy Birthday, ${name}! 🎂\\n\\nWishing you a wonderful day filled with happiness and lots of smiles.${ageText}${extra}\\n\\nHave an amazing birthday! 🎉`;
+ if(tone==="sweet")m=`Happy Birthday, ${name}! 💖\\n\\nI hope you have the sweetest, happiest birthday ever!${ageText} May your day be full of fun, laughter, and people who make you smile.${extra}\\n\\nEnjoy every moment! 🎂🌟`;
+ document.getElementById("title").textContent=`Happy Birthday, ${name}! 🎉`;document.getElementById("message").textContent=m;document.getElementById("signature").textContent=from?`— ${from}`:"";
+}
+function randomIdea(){document.getElementById("idea").value=ideas[Math.floor(Math.random()*ideas.length)];generate()}
+document.getElementById("photoInput").addEventListener("change",e=>{const f=e.target.files[0];if(!f){photoData="";document.getElementById("photoBox").style.display="none";return}const r=new FileReader();r.onload=()=>{photoData=r.result;document.getElementById("photoPreview").src=photoData;document.getElementById("photoBox").style.display="block"};r.readAsDataURL(f)});
+function cardText(){return document.getElementById("title").textContent+"\\n\\n"+document.getElementById("message").textContent+(document.getElementById("signature").textContent?"\\n\\n"+document.getElementById("signature").textContent:"")}
+function setStatus(s){document.getElementById("status").textContent=s;setTimeout(()=>document.getElementById("status").textContent="",3000)}
+function saveCard(){
+ const title=document.getElementById("title").textContent.replace(/[<>]/g,""),card=document.getElementById("card").cloneNode(true),photo=card.querySelector("#photoPreview");
+ if(photoData&&photo)photo.src=photoData;
+ const doc=`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f1ff;font-family:Arial;padding:20px}.card{max-width:650px;min-height:420px;padding:40px 30px;background:#fffdfb;border:2px solid #eadff0;border-radius:24px;text-align:center;display:flex;flex-direction:column;justify-content:center;box-shadow:0 18px 45px #60466b22}.card h3{font-size:34px;color:#6946b3}.message{white-space:pre-wrap;line-height:1.7;font-size:17px}.from{margin-top:20px;color:#7654d8;font-weight:700}.photo{width:120px;height:120px;margin:0 auto 17px;border-radius:50%;padding:4px;background:linear-gradient(135deg,#7654d8,#ff6f9f,#ffd45c)}.photo img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:4px solid white}</style></head><body>${card.outerHTML}</body></html>`;
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([doc],{type:"text/html"}));a.download="Birthday_Card.html";a.click();setStatus("✓ Birthday card saved successfully.");
+}
+async function shareCard(){
+ const text=cardText();
+ if(navigator.share){try{await navigator.share({title:"Birthday Card",text})}catch(e){}}
+ else{try{await navigator.clipboard.writeText(text);setStatus("✓ Message copied. Paste it into WhatsApp or another app.")}catch(e){setStatus("Use Copy to share the message.")}}
+}
+function copyCard(){navigator.clipboard.writeText(cardText()).then(()=>setStatus("✓ Message copied."))}
+</script>
+</body></html>
